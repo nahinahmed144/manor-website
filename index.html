@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me?</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background: linear-gradient(to bottom, #ffe6f2, #ffb3ba); color: #333; overflow-x: hidden; }
+        .heart { position: absolute; color: #ff69b4; font-size: 2rem; animation: float 6s infinite linear; pointer-events: none; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+        header { text-align: center; padding: 2rem; }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-size: 3rem; overflow: hidden; border-right: 2px solid; white-space: nowrap; animation: typewriter 4s steps(25) 1s both; }
+        @keyframes typewriter { from { width: 0; } to { width: 100%; } }
+        .hero p { font-size: 1.5rem; opacity: 0; animation: fadeIn 2s 4s both; }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .hero button { margin-top: 2rem; padding: 1rem 2rem; background: #ff69b4; color: white; border: none; border-radius: 50px; cursor: pointer; animation: pulse 2s infinite; font-size: 1.2rem; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .section { padding: 4rem 2rem; max-width: 800px; margin: 0 auto; text-align: center; }
+        .timeline { display: flex; flex-direction: column; gap: 2rem; }
+        .timeline-item { background: rgba(255, 255, 255, 0.8); padding: 1rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); opacity: 0; transform: translateY(50px); animation: slideUp 1s ease-out forwards; }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        .animated-hearts { position: relative; width: 300px; height: 200px; margin: 0 auto; }
+        .cute-heart { position: absolute; font-size: 2rem; color: #ff0000; animation: heartFloat 4s ease-in-out infinite; }
+        .cute-heart:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .cute-heart:nth-child(2) { left: 20%; top: 50%; animation-delay: 0.5s; }
+        .cute-heart:nth-child(3) { left: 30%; top: 10%; animation-delay: 1s; }
+        .cute-heart:nth-child(4) { left: 40%; top: 70%; animation-delay: 1.5s; }
+        .cute-heart:nth-child(5) { left: 50%; top: 30%; animation-delay: 2s; }
+        .cute-heart:nth-child(6) { left: 60%; top: 60%; animation-delay: 2.5s; }
+        .cute-heart:nth-child(7) { left: 70%; top: 15%; animation-delay: 3s; }
+        .cute-heart:nth-child(8) { left: 80%; top: 45%; animation-delay: 3.5s; }
+        .cute-heart:nth-child(9) { left: 90%; top: 25%; animation-delay: 4s; }
+        .cute-heart:nth-child(10) { left: 15%; top: 75%; animation-delay: 4.5s; }
+        @keyframes heartFloat { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.8; } 50% { transform: translateY(-20px) rotate(10deg) scale(1.2); opacity: 1; } }
+        .proposal { background: rgba(255, 255, 255, 0.9); padding: 2rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        .proposal h2 { font-size: 2.5rem; color: #ff1493; }
+        .buttons { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+        .buttons button { padding: 1rem 2rem; border: none; border-radius: 50px; cursor: pointer; font-size: 1.2rem; transition: background 0.3s; }
+        .yes { background: #32cd32; color: white; }
+        .yes:hover { background: #228b22; }
+        .no { background: #ff6347; color: white; }
+        .no:hover { background: #dc143c; }
+        .confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+        .confetti div { position: absolute; width: 10px; height: 10px; background: #ff69b4; animation: confettiFall 3s linear infinite; }
+        @keyframes confettiFall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(100vh) rotate(360deg); } }
+        footer { text-align: center; padding: 2rem; background: rgba(0,0,0,0.1); }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="heart" style="left: 20%; animation-delay: 1s;">💖</div>
+    <div class="heart" style="left: 30%; animation-delay: 2s;">💕</div>
+    <div class="heart" style="left: 40%; animation-delay: 3s;">❤️</div>
+    <div class="heart" style="left: 50%; animation-delay: 4s;">💖</div>
+    <div class="heart" style="left: 60%; animation-delay: 5s;">💕</div>
+    <div class="heart" style="left: 70%; animation-delay: 6s;">❤️</div>
+    <div class="heart" style="left: 80%; animation-delay: 7s;">💖</div>
+    <div class="heart" style="left: 90%; animation-delay: 8s;">💕</div>
+
+    <header>
+        <h1>A Special Message for Nayeem</h1>
+    </header>
+    
+    <section class="hero">
+        <h1>Dear Nayeem,</h1>
+        <p>Every moment with you is a treasure. Let's make more memories together.</p>
+        <button onclick="scrollToSection('story')">Continue Our Story</button>
+    </section>
+    
+    <section id="story" class="section">
+        <h2>Our Story</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>How We Met</h3>
+                <p>March 3rd - The first time in uni for a presentation, I wore a saree, and you were the first person who saw me. In that moment, my heart beat so fast—it was love at first sight for me.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Our First Date</h3>
+                <p>July 1st - We walked all over the city, hand in hand, exploring every corner. Suddenly, it started raining, and we held each other's hands tightly, laughing and dancing in our very first rain together. It was magical, just like you.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Adventures Together</h3>
+                <p>July 5th - At Sada Pathor, we wandered through the stunning landscapes, sharing whispers and dreams under the open sky. Those moments created unforgettable memories that I'll cherish forever.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <h2>I Love You</h2>
+        <div class="animated-hearts">
+            <div class="cute-heart">💖</div>
+            <div class="cute-heart">❤️</div>
+            <div class="cute-heart">💕</div>
+            <div class="cute-heart">💖</div>
+            <div class="cute-heart">❤️</div>
+            <div class="cute-heart">💕</div>
+            <div class="cute-heart">💖</div>
+            <div class="cute-heart">❤️</div>
+            <div class="cute-heart">💕</div>
+            <div class="cute-heart">💖</div>
+        </div>
+    </section>
+    
+    <section class="section proposal">
+        <h2>Will You Marry Me?</h2>
+        <p>Nayeem, you are my everything. Will you spend the rest of your life with me?</p>
+        <div class="buttons">
+            <button class="yes" onclick="celebrate()">Yes! 💍</button>
+            <button class="no" onclick="alert('Just kidding! Say yes 😉')">No</button>
+        </div>
+    </section>
+    
+    <div class="confetti" id="confetti">
+        <!-- Confetti pieces -->
+        <div style="left: 10%; animation-delay: 0s;"></div>
+        <div style="left: 20%; animation-delay: 0.1s;"></div>
+        <div style="left: 30%; animation-delay: 0.2s;"></div>
+        <div style="left: 40%; animation-delay: 0.3s;"></div>
+        <div style="left: 50%; animation-delay: 0.4s;"></div>
+        <div style="left: 60%; animation-delay: 0.5s;"></div>
+        <div style="left: 70%; animation-delay: 0.6s;"></div>
+        <div style="left: 80%; animation-delay: 0.7s;"></div>
+        <div style="left: 90%; animation-delay: 0.8s;"></div>
+    </div>
+    
+    <footer>
+        <p>With all my love, Mounota ❤️</p>
+    </footer>
+    
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function celebrate() {
+            document.getElementById('confetti').style.display = 'block';
+            setTimeout(() => alert('Yay! I love you! 💕'), 3000);
+        }
+        
+        // Scroll-triggered animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+        document.querySelectorAll('.timeline-item').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
